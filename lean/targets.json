@@ -24,6 +24,30 @@
           "value": "当 $\\omega=I$ 时，这条混合范数上界还原为经典的 Böttcher–Wenzel 不等式。原文第 3.2 节用猜想中的常数估计具有忠实平稳态的量子马尔可夫半群的弛豫速率。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 1 the commutator vanishes. Zero inputs are allowed and give equality at zero. Repeated eigenvalues and a scalar weight with lo = hi are covered by the non-strict spectral bounds and attainment.",
+        "correspondence": {
+          "conclusion": "The square of the weighted commutator norm is bounded above by (1 + hi / lo) times the squared weighted norm of A and squared ordinary norm of B.",
+          "correspondence": "Hermitian positive definiteness makes the weighted trace real and nonnegative, as is the ordinary trace of XᴴX. Both sides of Eq. (15) are nonnegative, so squaring preserves and reflects its order. The squared coefficient is 1 + hi / lo for lo > 0.",
+          "definitions": "Section 1, Eqs. (1)–(2), supplies the commutator and the two Frobenius norms. Section 2, p. 5, identifies the spectral endpoints with the least and greatest eigenvalues.",
+          "hypotheses": "For each positive dimension the complex weight is positive definite, and the matrices range over all pairs of that size. The least eigenvalue is positive, and both endpoints occur in the spectrum.",
+          "reviewer": "site-review-xIK3usV41lSn8gQpyrS4UXmTPVAFhzT7xETWf7ozTJM",
+          "scope": "The target is the universal upper bound. The authors supplied the sharpness construction on p. 7 for dimension at least two, the dimension-two upper bound in §2.1, and restricted upper bounds in Appendix A.",
+          "source_statement": "Section 2, Conjecture 1(ii), Eq. (15) on PDF p. 6 asks whether the mixed-norm bound holds for all A and B, with the coefficient stated in Eq. (8) on p. 4."
+        },
+        "dependencies": "The target uses Mathlib matrices, conjugate transpose, trace, Hermitian eigenvalues and the real order. The equivalence to Eq. (15) uses the trace norm definitions and nonnegative squaring.",
+        "domains": "Lean indexes the rows and columns by Fin n for n a positive natural number, uses complex entries and real spectral endpoints, and encodes the positive weight by W.PosDef.",
+        "evidence": {
+          "audit_sha256": "ca19f6be1d6279a561939f30849f25455c480e2b68af4d7067c2d5be3e19c231",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c184b847da9dcc37b04a0001c61ad179f8faa34cabae9e3bfea7187ec4b6e34c"
+        },
+        "nonvacuity": "The identity is an admissible weight in every positive dimension with lo = hi = 1. In dimension two the matrix units E21 and E12 have a nonzero commutator, giving a nontrivial instance.",
+        "preparer": "site-publication-9da2982e33271c24af99bf9fd0c5b05dd1bb6d36",
+        "reviewer": "site-review-xIK3usV41lSn8gQpyrS4UXmTPVAFhzT7xETWf7ozTJM",
+        "source_sha256": "e5dd957e27874eb8fa9df0ace2ec4ce9059df6a6bbbf96678a3a4e86b70765ff",
+        "target_digest": "9d019b9192f9c5ff3794c7230de267f7dbcbb069830772c2407804cc01aaa346"
+      },
       "source": {
         "authors": [
           "Aina Mayumi",
@@ -37,7 +61,7 @@
         "revision": "9da2982e33271c24af99bf9fd0c5b05dd1bb6d36",
         "sha256": "e5dd957e27874eb8fa9df0ace2ec4ce9059df6a6bbbf96678a3a4e86b70765ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d019b9192f9c5ff3794c7230de267f7dbcbb069830772c2407804cc01aaa346"
     }
   }
