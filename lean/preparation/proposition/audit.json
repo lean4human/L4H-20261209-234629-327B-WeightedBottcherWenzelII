@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is admitted and dimension zero is excluded. Zero inputs are included, as in the all-matrices wording of Conjecture 1.",
+      "clause": "matrix-domain",
+      "conclusion": "For each admissible dimension and weight, every ordered matrix pair must satisfy the same upper bound.",
+      "definitions": "The type Matrix (Fin n) (Fin n) ℂ is the complex square matrix algebra M_n(ℂ) in a fixed finite indexing.",
+      "dependencies": "The equivalence of these domains uses natural number positivity, the Fin n index type and positive definiteness for complex matrices.",
+      "hypotheses": "The paper assumes a positive definite weight in §1 and throughout §2. Lean enforces this with W.PosDef and separately spells out its positive least eigenvalue.",
+      "nonvacuity": "For every positive n, the identity matrix is positive definite and has both spectral endpoints equal to one.",
+      "quantifiers": "The universal quantifiers cover every positive dimension, each admissible weight and all ordered pairs A and B.",
+      "scope_and_credit": "The four authors state the full matrix scope in Conjecture 1, p. 6, with the standing assumption on weights in §1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Commuting pairs, including every pair in dimension one and any pair with a zero input, give a zero commutator.",
+      "clause": "commutator",
+      "conclusion": "The commutator is the input of the squared weighted norm on the left side of the inequality.",
+      "definitions": "Ordinary matrix multiplication in the displayed order gives A * B - B * A, exactly the commutator of Eq. (1).",
+      "dependencies": "The representation uses standard matrix multiplication and subtraction and the frozen weightedFrobeniusSq definition.",
+      "hypotheses": "The operands have identical square shape. The weight enters the commutator norm through its trace, after the commutator has been formed.",
+      "nonvacuity": "The two-dimensional matrix units E21 and E12 yield a nonzero commutator and are admissible inputs.",
+      "quantifiers": "The same two arbitrary complex square matrices A and B are used in both products in the commutator.",
+      "scope_and_credit": "The commutator convention comes from the source’s §1, Eq. (1), and is retained in Eq. (15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weighted norm square is zero at the zero input and specializes to the ordinary one for the identity weight.",
+      "clause": "weighted-frobenius",
+      "conclusion": "Taking the real part represents the real norm square of Eq. (2) and gives the weighted quantities on both sides of Eq. (15).",
+      "definitions": "The adjoint is represented by ᴴ and the positive definite weight multiplies Aᴴ * A on the right inside the trace.",
+      "dependencies": "The trace is computed using matrix multiplication and conjugate transpose, and Complex.re expresses the real value of the trace.",
+      "hypotheses": "Under positive definiteness the weighted trace is real and nonnegative, as can be seen from the positive spectral decomposition of W.",
+      "nonvacuity": "For the identity weight and a nonzero matrix unit, the weighted trace is one, so the definition gives a positive value.",
+      "quantifiers": "The squared norm is defined for every complex square input and is used at both the commutator and A.",
+      "scope_and_credit": "The authors define this right-weighted trace norm in Eq. (2), p. 2. Its two uses are the ones in Eq. (15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For B equal to zero the norm square and commutator vanish, giving equality in the bound at zero.",
+      "clause": "ordinary-frobenius",
+      "conclusion": "The rightmost Lean factor is the squared ordinary Frobenius norm of B, as required by the mixed upper bound.",
+      "definitions": "The conjugate-transpose product inside the trace is the Gram matrix, and its trace is the sum of squared entry moduli.",
+      "dependencies": "This norm square uses the ordinary matrix trace and conjugate transpose from Mathlib, followed by Complex.re.",
+      "hypotheses": "This trace is real and nonnegative for every complex square matrix, independently of the admissible weight W.",
+      "nonvacuity": "For B equal to a matrix unit, the trace of Bᴴ * B is one, so this factor can be strictly positive.",
+      "quantifiers": "The ordinary norm square is defined for each complex square input and appears on the right at B.",
+      "scope_and_credit": "The ordinary Frobenius norm in §1, Eq. (1), is written with an F subscript on the portal to distinguish it from the weighted norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witnesses may coincide, so scalar weights and dimension one remain admissible. The denominator stays positive in both cases.",
+      "clause": "attained-spectrum",
+      "conclusion": "This predicate fixes exactly the two spectral values in the coefficient. Attainment and the universal bounds also imply lo ≤ hi.",
+      "definitions": "An attained lower bound and an attained upper bound are the actual minimum and maximum of the Hermitian spectrum, regardless of enumeration order.",
+      "dependencies": "The definition uses W.IsHermitian and its real eigenvalue family on Fin n, plus real inequalities and equality.",
+      "hypotheses": "The positive definite weight is Hermitian and has strictly positive eigenvalues. The target records 0 < lo explicitly for the division.",
+      "nonvacuity": "For the identity in every positive dimension, all indexed eigenvalues are one, so both bounds and both attainments hold.",
+      "quantifiers": "Lean quantifies over both real endpoints, bounds every eigenvalue, and requires an index witnessing the attainment of each endpoint.",
+      "scope_and_credit": "Section 2, p. 5, identifies λ_m and λ_M as the smallest and largest eigenvalues. The second-smallest endpoint belongs to Eq. (14).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With lo = hi the squared coefficient is two. In dimension one the left side is zero, and any zero input gives equality at zero.",
+      "clause": "mixed-norm-upper-bound",
+      "conclusion": "Squaring the nonnegative sides of Eq. (15) preserves and reflects ≤. The Lean goal gives exactly the corresponding upper bound.",
+      "definitions": "The left side and the A factor are weighted, the B factor is ordinary, and the coefficient squared is (lo + hi) / lo = 1 + hi / lo.",
+      "dependencies": "The equivalence uses the nonnegativity of both norms, the positive spectral denominator and the algebra of the square root of a nonnegative real.",
+      "hypotheses": "Since lo is positive and hi is at least lo, the ratio is well defined and positive. The norm factors are nonnegative.",
+      "nonvacuity": "The identity weight with A = E21 and B = E12 in dimension two gives a nonzero left side, so the claim constrains a genuine commutator.",
+      "quantifiers": "The inequality is asserted for every matrix pair and every positive definite complex weight in each positive dimension.",
+      "scope_and_credit": "Conjecture 1(ii), Eq. (15), is the authors’ general upper bound, with c₂ in Eq. (8). They give sharpness for n ≥ 2 on p. 7 and prove restricted upper bounds. The fixed TrureTuring theorem proves the complete upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This is the smallest admitted positive dimension. Sharpness by a nonzero commutator uses dimensions at least two.",
+      "clause": "dimension-one",
+      "conclusion": "The left side is zero and the right side is nonnegative. This proves the explanatory dimension-one instance of the universal target.",
+      "definitions": "A one-by-one complex matrix represents a scalar, so the commutator of any two such matrices is zero.",
+      "dependencies": "The boundary check uses multiplication of complex scalars, the ordinary and weighted squared norm definitions, and positivity of the coefficient.",
+      "hypotheses": "The one-by-one weight is positive definite, with its sole eigenvalue the common positive value of lo and hi.",
+      "nonvacuity": "The one-by-one identity and nonzero scalar matrices satisfy the hypotheses, even though each commutator in this dimension vanishes.",
+      "quantifiers": "The universal binder permits n = 1 and still quantifies over all weights and all ordered matrix pairs of that size.",
+      "scope_and_credit": "The frozen README makes explicit the automatic case of Eq. (15). The paper’s p. 7 sharpness construction uses two orthogonal eigenvectors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c184b847da9dcc37b04a0001c61ad179f8faa34cabae9e3bfea7187ec4b6e34c",
+  "repository": "lean4human/L4H-20261209-234629-327B-WeightedBottcherWenzelII",
+  "reviewer_operation": "site-review-xIK3usV41lSn8gQpyrS4UXmTPVAFhzT7xETWf7ozTJM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean account for the entire upper-bound question in Eq. (15): the positive dimension, complex matrices, positive definite weight, both norm definitions, commutator and actual spectral endpoints. Eq. (8) gives the coefficient, and nonnegative squaring yields exactly the Lean inequality. The dimension-one case is automatic. The p. 7 equality construction already supplies sharpness for dimensions at least two, while §2.1 and Appendix A establish restricted upper bounds. Eq. (14) asks a separate full-weight bound and Eq. (16) is its corollary.",
+  "source_digest": "e5dd957e27874eb8fa9df0ace2ec4ce9059df6a6bbbf96678a3a4e86b70765ff",
+  "target_id": "proposition"
+}

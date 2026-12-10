@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $\\omega\\in M_n(\\mathbb C)$ be positive definite. Does the following inequality hold for every $A,B\\in M_n(\\mathbb C)$?",
+      "id": "matrix-domain",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ (W : Matrix (Fin n) (Fin n) ℂ) (lo hi : ℝ),\n    W.PosDef → 0 < lo → WeightedBottcherWenzelII.SpectralExtrema W lo hi →\n    ∀ A B : Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The commutator is $[A,B]=AB-BA$.",
+      "id": "commutator",
+      "lean_fragment": "WeightedBottcherWenzelII.weightedFrobeniusSq (A * B - B * A) W ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\|X\\|_\\omega^2=\\operatorname{tr}(X^*X\\omega)$",
+      "id": "weighted-frobenius",
+      "lean_fragment": "(Matrix.trace (Aᴴ * A * W)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\|X\\|_F^2=\\operatorname{tr}(X^*X)$",
+      "id": "ordinary-frobenius",
+      "lean_fragment": "(Matrix.trace (Aᴴ * A)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The endpoints $\\lambda_{\\min}$ and $\\lambda_{\\max}$ are the actual smallest and largest eigenvalues of $\\omega$, so $0<\\lambda_{\\min}\\le\\lambda_{\\max}$.",
+      "id": "attained-spectrum",
+      "lean_fragment": "∃ h : W.IsHermitian,\n    (∀ i, lo ≤ h.eigenvalues i ∧ h.eigenvalues i ≤ hi) ∧\n    (∃ i, h.eigenvalues i = lo) ∧ (∃ i, h.eigenvalues i = hi)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\|[A,B]\\|_\\omega \\le \\sqrt{\\frac{\\lambda_{\\min}+\\lambda_{\\max}}{\\lambda_{\\min}}}\\,\\|A\\|_\\omega\\,\\|B\\|_F.\n$$",
+      "id": "mixed-norm-upper-bound",
+      "lean_fragment": "WeightedBottcherWenzelII.weightedFrobeniusSq (A * B - B * A) W ≤\n        (1 + hi / lo) * WeightedBottcherWenzelII.weightedFrobeniusSq A W *\n          WeightedBottcherWenzelII.frobeniusSq B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In dimension $1$ the inequality is automatic because the commutator vanishes.",
+      "id": "dimension-one",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9da2982e33271c24af99bf9fd0c5b05dd1bb6d36",
+  "reading": {
+    "en": {
+      "contribution": "This target records the full upper bound of Eq. (15) as a squared real inequality for arbitrary complex matrices and every positive definite weight. Its spectral endpoints are attained extrema of the weight.",
+      "credit": "Aina Mayumi, Gen Kimura, Hiromichi Ohno and Dariusz Chruściński proposed the bound in arXiv:2403.04199v2, proved attainability in dimensions at least two and proved the upper bound in dimension two and selected special cases. TrureTuring’s fixed WeightedBotcherWenzel.result supplies the general upper bound.",
+      "motivation": "Conjecture 1(ii) asks for a sharp commutator bound combining the weighted and ordinary Frobenius norms. The identity weight recovers the classical Böttcher–Wenzel inequality, and §3.2 applies the proposed constant to relaxation rates with a faithful stationary state.",
+      "statement": "Let $n\\ge 1$ and let $\\omega\\in M_n(\\mathbb C)$ be positive definite. Does the following inequality hold for every $A,B\\in M_n(\\mathbb C)$?\n$$\n\\|[A,B]\\|_\\omega \\le \\sqrt{\\frac{\\lambda_{\\min}+\\lambda_{\\max}}{\\lambda_{\\min}}}\\,\\|A\\|_\\omega\\,\\|B\\|_F.\n$$",
+      "title": "Weighted Böttcher–Wenzel inequality, Conjecture 1(ii)"
+    },
+    "zh": {
+      "contribution": "目标把式 (15) 的一般上界写为实数平方不等式，对任意正维数、正定权矩阵和复方阵对成立。谱端点取权矩阵实际达到的最小和最大特征值。",
+      "credit": "Aina Mayumi、Gen Kimura、Hiromichi Ohno 和 Dariusz Chruściński 在 arXiv:2403.04199v2 提出该上界，给出维数至少为二时的等号构造，并证明二维及若干特例。TrureTuring 的固定声明 WeightedBotcherWenzel.result 证明一般上界。",
+      "motivation": "猜想 1(ii) 寻求混合加权与普通 Frobenius 范数的交换子最佳上界。权矩阵取单位矩阵时还原为经典 Böttcher–Wenzel 不等式。原文第 3.2 节将该常数用于估计具有忠实平稳态的量子马尔可夫半群的弛豫速率。",
+      "statement": "设 $n\\ge 1$，且 $\\omega\\in M_n(\\mathbb C)$ 正定。对任意 $A,B\\in M_n(\\mathbb C)$，下列不等式是否成立？\n$$\n\\|[A,B]\\|_\\omega \\le \\sqrt{\\frac{\\lambda_{\\min}+\\lambda_{\\max}}{\\lambda_{\\min}}}\\,\\|A\\|_\\omega\\,\\|B\\|_F.\n$$",
+      "title": "加权 Böttcher–Wenzel 不等式猜想 1（情形 (ii)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234629-327B-WeightedBottcherWenzelII",
+  "review_scope": {
+    "boundary_cases": "For n = 1 the commutator vanishes. Zero inputs are allowed and give equality at zero. Repeated eigenvalues and a scalar weight with lo = hi are covered by the non-strict spectral bounds and attainment.",
+    "correspondence": {
+      "conclusion": "The square of the weighted commutator norm is bounded above by (1 + hi / lo) times the squared weighted norm of A and squared ordinary norm of B.",
+      "correspondence": "Hermitian positive definiteness makes the weighted trace real and nonnegative, as is the ordinary trace of XᴴX. Both sides of Eq. (15) are nonnegative, so squaring preserves and reflects its order. The squared coefficient is 1 + hi / lo for lo > 0.",
+      "definitions": "Section 1, Eqs. (1)–(2), supplies the commutator and the two Frobenius norms. Section 2, p. 5, identifies the spectral endpoints with the least and greatest eigenvalues.",
+      "hypotheses": "For each positive dimension the complex weight is positive definite, and the matrices range over all pairs of that size. The least eigenvalue is positive, and both endpoints occur in the spectrum.",
+      "reviewer": "site-review-xIK3usV41lSn8gQpyrS4UXmTPVAFhzT7xETWf7ozTJM",
+      "scope": "The target is the universal upper bound. The authors supplied the sharpness construction on p. 7 for dimension at least two, the dimension-two upper bound in §2.1, and restricted upper bounds in Appendix A.",
+      "source_statement": "Section 2, Conjecture 1(ii), Eq. (15) on PDF p. 6 asks whether the mixed-norm bound holds for all A and B, with the coefficient stated in Eq. (8) on p. 4."
+    },
+    "dependencies": "The target uses Mathlib matrices, conjugate transpose, trace, Hermitian eigenvalues and the real order. The equivalence to Eq. (15) uses the trace norm definitions and nonnegative squaring.",
+    "domains": "Lean indexes the rows and columns by Fin n for n a positive natural number, uses complex entries and real spectral endpoints, and encodes the positive weight by W.PosDef.",
+    "nonvacuity": "The identity is an admissible weight in every positive dimension with lo = hi = 1. In dimension two the matrix units E21 and E12 have a nonzero commutator, giving a nontrivial instance.",
+    "preparer": "site-publication-9da2982e33271c24af99bf9fd0c5b05dd1bb6d36",
+    "reviewer": "site-review-xIK3usV41lSn8gQpyrS4UXmTPVAFhzT7xETWf7ozTJM",
+    "source_sha256": "e5dd957e27874eb8fa9df0ace2ec4ce9059df6a6bbbf96678a3a4e86b70765ff",
+    "target_digest": "9d019b9192f9c5ff3794c7230de267f7dbcbb069830772c2407804cc01aaa346"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aina Mayumi",
+      "Gen Kimura",
+      "Hiromichi Ohno",
+      "Dariusz Chruściński"
+    ],
+    "locator": "§2, Conjecture 1(ii), Eq. (15), p. 6. The constant is given in Eq. (8), p. 4. The equality example is on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Mayumi, Kimura, Ohno and Chruściński posed Eq. (15), showed that equality is attained by nonzero matrices for each positive definite weight in dimensions at least two, and proved the upper bound in dimension two and certain special cases. TrureTuring's fixed theorem WeightedBotcherWenzel.result proves the universal upper bound in squared form.",
+    "revision": "9da2982e33271c24af99bf9fd0c5b05dd1bb6d36",
+    "sha256": "e5dd957e27874eb8fa9df0ace2ec4ce9059df6a6bbbf96678a3a4e86b70765ff"
+  },
+  "source_digest": "e5dd957e27874eb8fa9df0ace2ec4ce9059df6a6bbbf96678a3a4e86b70765ff",
+  "sources": {
+    "README.md": {
+      "sha256": "e5dd957e27874eb8fa9df0ace2ec4ce9059df6a6bbbf96678a3a4e86b70765ff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\n/-- The squared weighted Frobenius norm with the weight on the right. -/\nnoncomputable def WeightedBottcherWenzelII.weightedFrobeniusSq {n : ℕ}\n    (A W : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  (Matrix.trace (Aᴴ * A * W)).re\n\n/-- The squared ordinary Frobenius norm. -/\nnoncomputable def WeightedBottcherWenzelII.frobeniusSq {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  (Matrix.trace (Aᴴ * A)).re\n\n/-- The smallest and largest eigenvalues of the Hermitian weight. -/\ndef WeightedBottcherWenzelII.SpectralExtrema {n : ℕ}\n    (W : Matrix (Fin n) (Fin n) ℂ) (lo hi : ℝ) : Prop :=\n  ∃ h : W.IsHermitian,\n    (∀ i, lo ≤ h.eigenvalues i ∧ h.eigenvalues i ≤ hi) ∧\n    (∃ i, h.eigenvalues i = lo) ∧ (∃ i, h.eigenvalues i = hi)\n\n/-- The squared upper bound in Conjecture 1(ii), Eq. (15) of arXiv:2403.04199v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ (W : Matrix (Fin n) (Fin n) ℂ) (lo hi : ℝ),\n    W.PosDef → 0 < lo → WeightedBottcherWenzelII.SpectralExtrema W lo hi →\n    ∀ A B : Matrix (Fin n) (Fin n) ℂ,\n      WeightedBottcherWenzelII.weightedFrobeniusSq (A * B - B * A) W ≤\n        (1 + hi / lo) * WeightedBottcherWenzelII.weightedFrobeniusSq A W *\n          WeightedBottcherWenzelII.frobeniusSq B\n",
+    "state": "preparing",
+    "target_digest": "9d019b9192f9c5ff3794c7230de267f7dbcbb069830772c2407804cc01aaa346"
+  },
+  "target_id": "proposition"
+}
